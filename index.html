@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secure Cloud App</title>
+<meta charset="UTF-8">
+<style>
+body { font-family: Arial; max-width:700px; margin:auto; padding:40px;}
+input, textarea { width:100%; padding:10px; margin-top:8px;}
+button { padding:10px 18px; margin-top:12px; cursor:pointer;}
+.box { border:1px solid #ddd; padding:20px; border-radius:10px;}
+.success { color:green;}
+.error { color:red;}
+</style>
+</head>
+<body>
+<h1>Secure & Scalable Cloud-Based Application</h1>
+<p>Hosted on AWS using S3 + CloudFront + Lambda + SNS</p>
+
+<div class="box">
+<h2>Contact Form</h2>
+<label>Name</label>
+<input id="name" type="text" placeholder="Enter your name" required>
+<label>Email</label>
+<input id="email" type="email" placeholder="Enter your email" required>
+<label>Message</label>
+<textarea id="message" rows="4" placeholder="Enter your message"></textarea>
+<button onclick="sendMessage()">Send</button>
+<p id="status"></p>
+</div>
+
+<script>
+const API_URL = "https://ss2q5rd3o7.execute-api.ap-south-1.amazonaws.com/contact";
+
+async function sendMessage() {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message").value;
+  const status = document.getElementById("status");
+  status.innerHTML = "Sending...";
+  try {
+    const res = await fetch(API_URL, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({name,email,message})
+    });
+    const data = await res.json();
+    status.className="success";
+    status.innerHTML="Message sent successfully!";
+  } catch(err) {
+    status.className="error";
+    status.innerHTML="Error sending message!";
+  }
+}
+</script>
+</body>
+</html>

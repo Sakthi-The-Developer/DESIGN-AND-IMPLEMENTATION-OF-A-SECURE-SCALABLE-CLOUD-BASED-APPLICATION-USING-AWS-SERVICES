@@ -1,0 +1,31 @@
+import json
+import boto3
+
+sns = boto3.client('sns')
+TOPIC_ARN = "PASTE YOUR TOPIC ARN"
+
+def lambda_handler(event, context):
+    
+    body = json.loads(event['body'])
+    
+    message = f"""
+    Name: {body['name']}
+    Email: {body['email']}
+    Message: {body['message']}
+    """
+
+    sns.publish(
+        TopicArn=TOPIC_ARN,
+        Message=message,
+        Subject="New Contact Form Message"
+    )
+
+    return {
+        'statusCode': 200,
+        'headers': {
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Headers': 'Content-Type',
+            'Access-Control-Allow-Methods': 'OPTIONS,POST'
+        },
+        'body': json.dumps({'message': 'Email sent successfully'})
+    }
